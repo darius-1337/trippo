@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: trippo-db
+    environment:
+      POSTGRES_DB: trippo
+      POSTGRES_USER: trippo
+      POSTGRES_PASSWORD: trippo
+    ports:
+      - "5432:5432"
+    volumes:
+      - trippo-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U trippo -d trippo"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  trippo-data:

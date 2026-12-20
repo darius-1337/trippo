@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: trippo
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/trippo}
+    username: ${DB_USER:trippo}
+    password: ${DB_PASSWORD:trippo}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+  flyway:
+    enabled: true
+
+server:
+  port: ${PORT:8080}
